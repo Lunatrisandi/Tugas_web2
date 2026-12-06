@@ -1,33 +1,116 @@
-# Sistem Informasi Penggajian Karyawan (PHP + MySQL)
+# Penggajian
 
-## Cara menjalankan (XAMPP)
-1. Salin folder `penggajian` ke `C:\xampp\htdocs\`.
-2. Jalankan **Apache** dan **MySQL** di XAMPP Control Panel.
-3. Buka `http://localhost/phpmyadmin` → tab **Import** → pilih `database.sql` → Go.
-4. Buka `http://localhost/penggajian/` → login **admin / admin123** (ganti setelah praktik).
-5. Jika MySQL memakai password, ubah `config.php` (DB_USER / DB_PASS).
+# Deskripsi
 
-> Sudah pernah import versi lama? Import `database.sql` lagi — aman, data lama tidak dihapus (hanya menambah tabel `absensi`).
+Sistem Penggajian UNPRI merupakan aplikasi berbasis web yang digunakan untuk mengelola data karyawan, absensi, penghitungan gaji, serta pembuatan laporan penggajian secara terintegrasi. Sistem ini dirancang untuk membantu proses administrasi penggajian agar lebih cepat, akurat, dan efisien.
 
-## Fitur
-- Login admin (password di-hash, session aman) + proteksi CSRF di semua form POST
-- Dashboard: statistik, grafik 6 bulan, transaksi terbaru
-- Absensi harian (hadir/izin/sakit/alpha + lembur) dengan rekap bulanan; gaji terisi otomatis dari absensi
-- Gaji massal: proses semua karyawan sekaligus dalam satu transaksi database
-- Mode gelap, notifikasi toast, grafik donat komposisi gaji
-- Karyawan: daftar + pencarian, tambah, edit, hapus (riwayat gaji tetap tersimpan)
-- Proses gaji: hitung otomatis, pratinjau rincian, simpan ke database, **cegah penggajian ganda** (UNIQUE karyawan+periode)
-- Riwayat dengan filter periode/nama, slip gaji siap cetak / simpan PDF (Ctrl+P → Save as PDF)
-- Laporan bulanan + ekspor CSV + daftar karyawan yang belum digaji
+Melalui dashboard yang informatif, administrator dapat memantau jumlah karyawan, total gaji yang dibayarkan, riwayat transaksi, serta status pembayaran gaji setiap periode.
 
-## Rumus (versi belajar)
-- Pendapatan = gaji pokok + tunjangan + (uang makan × hari hadir) + lembur
-- Lembur = gaji pokok / 173 × 1,5 × jam
-- Potongan = BPJS Kes 1% + JHT 2% (dari gaji pokok) + absen (gaji pokok/22 × hari absen) + PPh 21 simulasi 5% di atas PTKP Rp4.500.000
-- PPh 21 asli memakai skema TER/PMK terbaru → ini hanya simulasi untuk pembelajaran.
+# Fitur
 
-## Penjelasan lengkap
-Baca **PENJELASAN.md** (pemetaan fitur tugas, ERD, rumus, contoh hitungan).
+👤 Manajemen Karyawan
+Menambah data karyawan
+Mengubah data karyawan
+Menghapus data karyawan
+Melihat daftar seluruh karyawan
+📅 Absensi
+Pencatatan kehadiran karyawan
+Monitoring kehadiran harian
+Rekap absensi bulanan
+💰 Perhitungan Gaji
+Perhitungan gaji berdasarkan data absensi
+Perhitungan otomatis total gaji
+Pengelolaan komponen gaji
+📋 Riwayat Penggajian
+Menampilkan riwayat pembayaran gaji
+Menyimpan data transaksi penggajian
+Melihat detail pembayaran setiap karyawan
+⚡ Gaji Massal
+Proses pembayaran gaji untuk banyak karyawan sekaligus
+Mempercepat proses penggajian bulanan
+📊 Dashboard
+Total karyawan
+Total gaji dibayarkan
+Slip gaji bulan berjalan
+Statistik kehadiran
+Ringkasan transaksi terbaru
+📄 Laporan
+Laporan penggajian bulanan
+Rekap pembayaran gaji
+Monitoring status pembayaran
 
-## Struktur
-PENJELASAN.md · config.php · layout.php · login.php · index.php · karyawan.php · karyawan_form.php · gaji.php · riwayat.php · slip.php · laporan.php · assets/style.css · database.sql
+# Teknologi yang digunakan
+
+Frontend
+HTML5
+CSS3
+JavaScript
+Bootstrap
+Backend
+PHP Native
+Database
+MySQL
+Tools Development
+Visual Studio Code
+XAMPP
+Git
+GitHub
+Browser Support
+Google Chrome
+Microsoft Edge
+Mozilla Firefox
+
+# aStruktur Project
+
+penggajian/
+│
+├── index.php
+├── dashboard.php
+│
+├── karyawan/
+│   ├── index.php
+│   ├── tambah.php
+│   ├── edit.php
+│   └── hapus.php
+│
+├── absensi/
+│   ├── index.php
+│   ├── tambah.php
+│   └── proses.php
+│
+├── gaji/
+│   ├── hitung_gaji.php
+│   ├── proses_gaji.php
+│   ├── riwayat_gaji.php
+│   └── slip_gaji.php
+│
+├── laporan/
+│   ├── laporan_bulanan.php
+│   └── cetak_laporan.php
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── config/
+│   └── koneksi.php
+│
+├── database.sql
+│
+├── .gitignore
+│
+└── README.md
+
+# Penjelasan Struktur
+
+Folder/File	Fungsi
+dashboard.php	Halaman dashboard utama
+karyawan/	Manajemen data karyawan
+absensi/	Pengelolaan absensi
+gaji/	Penghitungan dan pembayaran gaji
+laporan/	Laporan penggajian
+assets/	CSS, JavaScript, dan gambar
+config/koneksi.php	Koneksi database
+database.sql	Struktur database
+README.md	Dokumentasi proyek
